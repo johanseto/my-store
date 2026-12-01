@@ -6,7 +6,7 @@ function validatorHandler (schema, property) {
         //req.body, req.params,req.body..dynamic property.
         
         if (error) {
-            next(boom.badRequest(error))
+            return next(boom.badRequest(error))
            
         }
         next()

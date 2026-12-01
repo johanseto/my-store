@@ -34,14 +34,16 @@ app.get('/new-route', (req, res) => {
 
 //const host = '0.0.0.0' //heroku doesnt know localhost host. But assume the 0.0.0.0 port
 
-app.listen(port, () => {
-    console.log("my port" + port)
-    
-    //console.log("my host" + host)
-})
-
 routerApi(app)
 
 app.use(logErrors) //Take care of the order they would be executed.
 app.use(boomErrorHandler)
 app.use(errorHandler)
+
+if (require.main === module) {
+    app.listen(port, () => {
+        console.log("my port" + port)
+    })
+}
+
+module.exports = app
